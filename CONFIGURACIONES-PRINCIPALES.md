@@ -41,5 +41,18 @@ En Styde, tenemos una serie de tutoriales relacionados al paquete [GitHub stydeh
         **<env name="DB_CONNECTION" value="mysql_tests"/>**
     </php>
 ```
-
+3. Configuramos el grupo de rutas se encuentra configurado en el archivo /app/Providers/RouteServiceProvider.php
+```php
+    protected function mapApiRoutes()
+    {
+        Route::group([
+            'middleware' => 'api',
+            'namespace' => $this->namespace,
+            'prefix' => 'api',
+        ], function ($router) {
+            require base_path('routes/api.php');
+        });
+    }
+```
+4. Integracion continua con CODESHIP [CodeShip](https://app.codeship.com)
 
